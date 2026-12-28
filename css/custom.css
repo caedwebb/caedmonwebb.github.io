@@ -29,6 +29,19 @@ body{
     overflow-x: hidden; /*Removes left to right scroll bar*/
 }
 
+/*Fade-in/out styling*/
+
+body > :not(.navbar),
+body > .navbar > * {
+    opacity: 1;
+    transition: 1.33s opacity;
+}
+
+body.fade-out > :not(.navbar),
+body.fade-out > .navbar > * {
+    opacity: 0;
+    transition: none;
+}
 
 q {
     font-style: italic; /* This makes the quote italicized */
@@ -129,7 +142,7 @@ drop down menu*/
 
 /*GENERAL STYLING*/
 
-h1, h3, h4, h5, p{
+h1, h3, h4, h5, q, p{
     cursor: default; /*Changes the cursor back to the
     default arrow instead of a text cursor when hovering
     your mouse over text*/
@@ -138,7 +151,7 @@ h1, h3, h4, h5, p{
 q {
     font-family: var(--secondary-font-family);
     text-align: center;
-    font-size: larger;
+    font-size: clamp(1.125rem, 1.5vw, 1.5rem);
     font-weight: 600;
 }
 
@@ -147,7 +160,7 @@ h1{
     color: var(--main-color-accent);
     text-shadow: 0 0 2px var(--accent-color);
     text-align: center;
-    font-size: 100px;
+    font-size: clamp(2.5rem, 5vw, 6.25rem);
 }
 
 h2{
@@ -155,7 +168,7 @@ h2{
     color: var(--main-color-accent);
     text-shadow: 0 0 2px var(--accent-color);
     text-align: center;
-    font-size: 80px;
+    font-size: clamp(2rem, 4vw, 5rem);
 }
 
 .lead, .btn{
@@ -163,19 +176,27 @@ h2{
 }
 h3{
     font-family: var(--main-font-family);
-    font-size: 50px;
+    font-size: clamp(1.75rem, 3vw, 3.125rem);
 }
 
 h4{
     font-family: var(--secondary-font-family);
-    font-size: 25px;
+    font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
 }
 
 h5{
-    font-size: 30px;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
     font-family: var(--main-font-family)
 }
 
+h6{
+    font-family: var(--secondary-font-family);
+    text-align: center;
+    font-style: italic;
+    font-size: clamp(1rem, 1.125vw, 1.25rem);
+    font-weight: 300
+
+}
 b{
     font-weight: 600;
 }
@@ -189,6 +210,7 @@ img{
 .container{
     padding: 36px;
 }
+
 
 .card{
     border: 2px solid var(--main-color-accent);
@@ -248,10 +270,9 @@ Bootstrap .btn class*/
     color: var(--accent-text-color);
 }
 
-/*Added styling for yellow buttons for the buy tickets and
-contact form buttons*/
+/*Added styling for the contact form buttons*/
 
-.yellow-btn{
+.blue-btn{
     background-color: var(--main-color-accent);
     padding: 20px;
     border-radius: 40px;
@@ -262,12 +283,29 @@ contact form buttons*/
     margin-bottom: 40px;
 }
 
-.yellow-btn:hover, .yellow-btn:focus{
+.blue-btn:hover, .blue-btn:focus{
     background-color: var(--main-color-accent);
     color: var(--accent-text-color)
 }
 
-/*TICKET CARDS*/
+.blue-btn-wide{
+    background-color: var(--main-color-accent);
+    padding: 20px;
+    border-radius: 40px;
+    font-size: 25px;
+    color: var(--accent-color);
+    width: 200px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    align-self: center;
+}
+
+.blue-btn-wide:hover, .blue-btn-wide:focus{
+    background-color: var(--main-color-accent);
+    color: var(--accent-text-color)
+}
+
+/*SECTION CARDS*/
 
 /*Specifically styles the card class within the element
 containing the tickets id*/
@@ -291,24 +329,6 @@ containing the tickets id*/
   transition: 0.5s ease-in;
 }
 
-/*Select number of tickets input*/
-
-input[type="number"]{
-    width: 70px;
-    padding: 5px;
-    border: 3px solid var(--main-color);
-    border-radius: 5px;
-    font-family: var(--main-font-family);
-    font-size: 20px;
-    transition: border-color 0.5s ease-in;
-}
-
-input[type="number"]:focus{
-    border: 3px solid var(--secondary-color);
-    transition: 0.5s ease-in;
-    outline: 0;
-}
-
 /*CONTACT FORM*/
 .form-control{
     border: 3px solid var(--main-color-accent);
@@ -320,6 +340,19 @@ input[type="number"]:focus{
     color: var(--accent-color);
     border-color: var(--accent-color);
     box-shadow: 0 0 0px .25rem var(--main-color);
+}
+
+/*Adjusts padding for contact form container*/
+#contact{
+    padding: 80px;
+}
+
+/*Form Popups*/
+.form-popup {
+    display: none;
+    position: relative;
+    bottom: 0;
+    z-index: 9;
 }
 
 /*Adjusts the contact form submit button to the right
