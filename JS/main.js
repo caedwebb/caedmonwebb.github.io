@@ -7,6 +7,7 @@ document.body.classList.add('fade-out');
 window.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(() => {
         document.body.classList.remove('fade-out');
+        linkedinButton.classList.add('hidden')
     });
 });
 
@@ -31,9 +32,27 @@ function validateForm() {
 
 /*Form Popup show & hide*/
 function openForm() {
-    document.getElementById("contactForm").style.display = "block";
+    document.getElementById("contactForm").classList.add("is-open");
 }
 
 function closeForm() {
-    document.getElementById("contactForm").style.display = "none";
+    document.getElementById("contactForm").classList.remove("is-open");
 }
+
+/*Function to animate linkedin button when user scrolls to bottom of page*/
+const linkedinButton = document.querySelector('.footer-btn');
+let hasAnimated = false;
+
+window.addEventListener('scroll', () => {
+    const atBottom = 
+        window.scrollY + window.innerHeight >= 
+        document.documentElement.scrollHeight - .5;
+    
+    if (atBottom && !hasAnimated && linkedinButton) {
+        requestAnimationFrame(() => {
+            linkedinButton.classList.remove('hidden')
+            linkedinButton.classList.add('animate-in');
+            hasAnimated = true;
+    })
+};
+}, { passive: true});

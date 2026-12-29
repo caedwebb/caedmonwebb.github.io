@@ -101,7 +101,7 @@ each movie title*/
     top and bottom of the dropdown menu.*/
 }
 
-/*Sets up the styling for each movie link in the
+/*Sets up the styling for each section link in the
 drop down menu*/
 .dropdown-item{
     color: var(--accent-color);
@@ -174,6 +174,7 @@ h2{
 .lead, .btn{
     font-size: calc(16px + (18 - 16) * ((100vw - 320px) / (1920 -320)));
 }
+
 h3{
     font-family: var(--main-font-family);
     font-size: clamp(1.75rem, 3vw, 3.125rem);
@@ -288,6 +289,7 @@ Bootstrap .btn class*/
     color: var(--accent-text-color)
 }
 
+/*Wider contact button*/
 .blue-btn-wide{
     background-color: var(--main-color-accent);
     padding: 20px;
@@ -303,6 +305,24 @@ Bootstrap .btn class*/
 .blue-btn-wide:hover, .blue-btn-wide:focus{
     background-color: var(--main-color-accent);
     color: var(--accent-text-color)
+}
+
+/*footer button*/
+@keyframes footerAnim { 
+    from {transform:
+        translateY(3rem);
+        opacity: 0;}
+    to {transform:
+        translateY(0);
+        opacity: 1;}
+}
+
+.footer-btn.animate-in {
+    animation: footerAnim 663ms ease-out .33s both;
+}
+
+.footer-btn.hidden {
+    opacity: 0 ;
 }
 
 /*SECTION CARDS*/
@@ -351,8 +371,23 @@ containing the tickets id*/
 .form-popup {
     display: none;
     position: relative;
-    bottom: 0;
-    z-index: 9;
+}
+
+.form-popup.is-open {
+    display: block;
+    animation: formAnim 400ms ease-out both;
+}
+
+/*Form animation, currently not working 12/28/2026*/
+@keyframes formAnim {
+    from {
+        opacity: 0;
+        transform: translateY(1rem) scale(0.75)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 /*Adjusts the contact form submit button to the right
