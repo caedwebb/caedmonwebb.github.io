@@ -8,7 +8,7 @@ throughout the file*/
 :root{
     --main-color: #F7E58C;
     --main-color-accent: #6A96D6;
-    --main-color-transparent: rgba(126, 133, 130, 0.8);
+    --main-color-transparent: rgba(126, 133, 130, 0.9);
     --secondary-color: #6E472B;
     --accent-color: #2C2C2C;
     --accent-text-color: #D96B6B;
@@ -29,6 +29,19 @@ body{
     overflow-x: hidden; /*Removes left to right scroll bar*/
 }
 
+/*Fade-in/out styling*/
+
+body > :not(.navbar),
+body > .navbar > * {
+    opacity: 1;
+    transition: 1.33s opacity;
+}
+
+body.fade-out > :not(.navbar),
+body.fade-out > .navbar > * {
+    opacity: 0;
+    transition: none;
+}
 
 q {
     font-style: italic; /* This makes the quote italicized */
@@ -75,7 +88,7 @@ in other words the "active link"*/
     padding-left: 1.5rem;
 }
 
-/*MOVIE DROPDOWN MENU*/
+/*HREF LINKS DROPDOWN MENU*/
 
 /*Targets the drop down menu that contains the links for
 each movie title*/
@@ -88,7 +101,7 @@ each movie title*/
     top and bottom of the dropdown menu.*/
 }
 
-/*Sets up the styling for each movie link in the
+/*Sets up the styling for each section link in the
 drop down menu*/
 .dropdown-item{
     color: var(--accent-color);
@@ -129,7 +142,7 @@ drop down menu*/
 
 /*GENERAL STYLING*/
 
-h1, h3, h4, h5, p{
+h1, h3, h4, h5, q, p{
     cursor: default; /*Changes the cursor back to the
     default arrow instead of a text cursor when hovering
     your mouse over text*/
@@ -138,7 +151,7 @@ h1, h3, h4, h5, p{
 q {
     font-family: var(--secondary-font-family);
     text-align: center;
-    font-size: larger;
+    font-size: clamp(1.125rem, 1.5vw, 1.5rem);
     font-weight: 600;
 }
 
@@ -147,7 +160,7 @@ h1{
     color: var(--main-color-accent);
     text-shadow: 0 0 2px var(--accent-color);
     text-align: center;
-    font-size: 100px;
+    font-size: clamp(2.5rem, 5vw, 6.25rem);
 }
 
 h2{
@@ -155,27 +168,36 @@ h2{
     color: var(--main-color-accent);
     text-shadow: 0 0 2px var(--accent-color);
     text-align: center;
-    font-size: 80px;
+    font-size: clamp(2rem, 4vw, 5rem);
 }
 
 .lead, .btn{
     font-size: calc(16px + (18 - 16) * ((100vw - 320px) / (1920 -320)));
 }
+
 h3{
     font-family: var(--main-font-family);
-    font-size: 50px;
+    font-size: clamp(1.75rem, 3vw, 3.125rem);
 }
 
 h4{
     font-family: var(--secondary-font-family);
-    font-size: 25px;
+    font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
 }
 
 h5{
-    font-size: 30px;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
     font-family: var(--main-font-family)
 }
 
+h6{
+    font-family: var(--secondary-font-family);
+    text-align: center;
+    font-style: italic;
+    font-size: clamp(1rem, 1.125vw, 1.25rem);
+    font-weight: 300
+
+}
 b{
     font-weight: 600;
 }
@@ -184,11 +206,16 @@ img{
     border-radius: 5px;
 }
 
-/*Recent Works Cards*/
+.caption-text {
+    text-align: center;
+}
+
+/*Containers & Cards*/
 
 .container{
     padding: 36px;
 }
+
 
 .card{
     border: 2px solid var(--main-color-accent);
@@ -205,6 +232,8 @@ img{
     padding-top: 50px;
 }
 
+/*IMAGES*/
+
 .img-fluid {
   max-width: 100%;
   height: auto;
@@ -219,10 +248,35 @@ img{
     margin-bottom: 10px;
     object-fit: contain;
 }
+
+/*SLIDESHOW STYLING*/
+#slideshow {
+    position: relative;
+    width: calc(100% + 20px);
+    height: 80%;
+}
+
+#slideshow > div {
+    position: absolute;
+    top: 1px;
+    right: 1px; 
+    bottom: 1px;
+    left: 1px;
+}
+
 /*BUTTONS*/
 
 /*Creates the main styling for buttons that contain the
 Bootstrap .btn class*/
+
+/*Button Hover Animation*/
+@keyframes zoom-in-out {
+    0% {transform: scale(1,1);}
+    50% {transform: scale(1.033,1.033);}
+    100% {transform: scale(1,1)}
+}
+
+
 .btn{
     background-color: var(--main-color);
     border-radius: 20px;
@@ -246,12 +300,12 @@ Bootstrap .btn class*/
     border-color: var(--main-color-accent);
     background-color: var(--main-color);
     color: var(--accent-text-color);
+    animation: zoom-in-out 1s ease;
 }
 
-/*Added styling for yellow buttons for the buy tickets and
-contact form buttons*/
+/*Added styling for the contact form buttons*/
 
-.yellow-btn{
+.blue-btn{
     background-color: var(--main-color-accent);
     padding: 20px;
     border-radius: 40px;
@@ -262,12 +316,64 @@ contact form buttons*/
     margin-bottom: 40px;
 }
 
-.yellow-btn:hover, .yellow-btn:focus{
+.blue-btn:hover, .blue-btn:focus{
     background-color: var(--main-color-accent);
     color: var(--accent-text-color)
 }
 
-/*TICKET CARDS*/
+/*Wider contact button*/
+.blue-btn-wide{
+    background-color: var(--main-color-accent);
+    padding: 20px;
+    border-radius: 40px;
+    font-size: 25px;
+    color: var(--accent-color);
+    width: 200px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    align-self: center;
+}
+
+.blue-btn-wide:hover, .blue-btn-wide:focus{
+    background-color: var(--main-color-accent);
+    color: var(--accent-text-color)
+}
+
+.sticky {
+    position: sticky;
+    bottom: 0;
+    text-align: right;
+    padding: 1vw;
+    z-index: 9;
+}
+
+.sticky-container {
+    background-color: var(--accent-color);
+    opacity: 80%;
+    border-radius: 5px;
+}
+/*footer button*/
+@keyframes footerAnim { 
+    from {transform:
+        translateY(3rem);
+        opacity: 0;}
+    to {transform:
+        translateY(0);
+        opacity: 1;}
+}
+
+.footer-btn.animate-in {
+    animation: footerAnim 663ms ease-out .33s both;
+}
+
+.footer-btn.hidden {
+    opacity: 0 ;
+}
+
+.footer-btn.hover {
+    animation: zoom-in-out 1s ease;
+}
+/*SECTION CARDS*/
 
 /*Specifically styles the card class within the element
 containing the tickets id*/
@@ -291,24 +397,6 @@ containing the tickets id*/
   transition: 0.5s ease-in;
 }
 
-/*Select number of tickets input*/
-
-input[type="number"]{
-    width: 70px;
-    padding: 5px;
-    border: 3px solid var(--main-color);
-    border-radius: 5px;
-    font-family: var(--main-font-family);
-    font-size: 20px;
-    transition: border-color 0.5s ease-in;
-}
-
-input[type="number"]:focus{
-    border: 3px solid var(--secondary-color);
-    transition: 0.5s ease-in;
-    outline: 0;
-}
-
 /*CONTACT FORM*/
 .form-control{
     border: 3px solid var(--main-color-accent);
@@ -320,6 +408,39 @@ input[type="number"]:focus{
     color: var(--accent-color);
     border-color: var(--accent-color);
     box-shadow: 0 0 0px .25rem var(--main-color);
+}
+
+/*Adjusts padding for contact form container*/
+#contact{
+    padding: 80px;
+}
+
+/*Form Popups*/
+.popup {
+    display: none;
+    position: relative;
+    /*animation: formAnim 400ms ease-in reverse; NOTE: doesn't seem to work*/
+}
+
+.popup.show {
+    display: block;
+    margin: 2vw;
+    padding: 2vw;
+    background-color: var(--main-color-transparent);
+    border-radius: 5px;
+    animation: formAnim 400ms ease-out both;
+}
+
+/*Form animation, currently not working 12/28/2026*/
+@keyframes formAnim {
+    from {
+        opacity: 0;
+        transform: translateY(1rem) scale(0.75)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 /*Adjusts the contact form submit button to the right
@@ -348,12 +469,4 @@ footer{
     font-family: var(--main-font-family);
     color: var(--accent-text-color);
     font-size: 18px;
-}
-
-/*Specifically styles the footer image separate from the
-other image son the page and overrides the img type 
-selector styling*/
-.footer-img{
-    width: auto;
-    height: 130px;
 }
