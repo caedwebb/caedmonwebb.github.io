@@ -31,12 +31,23 @@ function validateForm() {
 }
 
 /*Form Popup show & hide*/
-function openForm() {
-    document.getElementById("contactForm").classList.add("is-open");
-}
+const popup = document.getElementById('contactForm');
 
-function closeForm() {
-    document.getElementById("contactForm").classList.remove("is-open");
+window.addEventListener('click', (event) => {
+    const target = event.target;
+    if (
+        target instanceof Element &&
+        popup.classList.contains('show') &&
+        !popup.contains(target) &&
+        !target.closest('.btn-contact')
+    ) {
+        popup.classList.remove('show');
+    }
+});
+
+function toggleForm() {
+    var popup = document.getElementById("contactForm");
+    popup.classList.toggle("show");
 }
 
 /*Function to animate linkedin button when user scrolls to bottom of page*/
@@ -56,3 +67,16 @@ window.addEventListener('scroll', () => {
     })
 };
 }, { passive: true});
+
+
+/*Slideshow*/
+$("#slideshow > div:gt(0)").hide();
+
+setInterval(function() {
+    $('#slideshow > div:first')
+    .fadeOut(1000)
+    .next()
+    .fadeIn(1000)
+    .end()
+    .appendTo('#slideshow');
+}, 6000);

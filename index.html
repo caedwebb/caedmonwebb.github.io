@@ -15,6 +15,8 @@
   <link href="css/custom-css-media.css" rel="stylesheet">
   <!--Social Media Buttons imported from w3schools-->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!--Load JQuery after DOM-->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
   <!--Custom JS for page effects-->
   <script src="JS/main.js" defer></script>
 </head>
@@ -46,14 +48,11 @@
               <li><a class="dropdown-item" href="#programming">Programming</a></li>
             </ul>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#contact">Contact</a>
-          </li>
         </ul>
       </div>
     </div>
   </nav>
-  <!--LOGO-->
+  <!--Banner video/slideshow (depending on website version)-->
   <header class="row justify-content-center">
     <video autoplay muted loop id="Portfolio_Strip">
       <source src="images/video/portfolio_strip.mp4" type="video/mp4">
@@ -70,49 +69,91 @@
   <!--ABOUT ME-->
   <section>
     <div class="container spacer text-center" id="about">
-
       <div class="d-flex flex-row flex-wrap">
-
-        <!--TIME SELECTION-->
         <div class="col">
           <div class="card text-center">
+            <br>
             <h5 class="card-title">About Me</h5>
             <div class="card-body">
               <p>I am a game designer with 15 years experience in the industry across roles including QA, Production,
                 and Design on AAA, AA, and Indie titles.
                 <br>
-                <br>I am also a graduate of <a href="https://www.learncodinganywhere.com" target="_blank">The Tech
+                <br>I have recently graduated from <a href="https://www.learncodinganywhere.com" target="_blank">The
+                  Tech
                   Academy</a>’s Game Programming Boot Camp, with fluency in HTML/CSS, JS, C#, C++ and more.
                 <br>
                 <br>I am currently available for contract work and would love to collaborate on your project. <a
-                  href="#Contact">Contact</a> me below!
+                  href="#contact">Contact</a> me below!
               </p>
             </div>
           </div>
         </div>
       </div>
     </div>
-    </div>
-
-    </div>
   </section>
-  <!--NOW PLAYING-->
   <section>
     <div class="container" id="recent-work">
       <h2>Recent Work</h2>
       <!--Games-->
       <div class="d-flex flex-row flex-wrap spacer" id="games">
         <div class="col-lg-5 mx-auto">
-          <img src="images/Halls_of_Greed_PvE.gif" class="img-fluid" alt="Halls of Greed Gameplay">
-          <br>
-          <img src="images/PsmediaThumb.webp" class="img-fluid-lg" alt="Project: Stamina Gameplay">
+          <div id="slideshow">
+            <div><!--Slide 1-->
+              <div>
+                <img src="images/Halls_of_Greed_PvE.gif" class="img-fluid" alt="Halls of Greed Gameplay">
+              </div>
+              <div class="caption-text">
+                <h6><strong>Halls of Greed - </strong>Lead Designer</h6>
+                <br>
+                <ul>
+                  <li>Designed and built levels, enemies, player classes & abilities.</li>
+                  <br>
+                  <li>Built and tuned game modes, progression & loot systems</li>
+                  <br>
+                  <li>Coordinated production, roadmap, and stakeholder reporting for all major features/content.</li>
+                </ul>
+              </div>
+            </div>
+            <div><!--Slide 2-->
+              <div>
+                <img src="images/PsmediaThumb.webp" class="img-fluid-lg" alt="Project: Stamina Gameplay">
+              </div>
+              <div class="caption-text">
+                <h6><strong>Project Stamina - </strong>Lead Designer, Producer, Founder</h6>
+                <br>
+                <ul>
+                  <li>Designed characters, abilities, & core systems</li>
+                  <br>
+                  <li>Led production and narrative, and mentored student & hobbyist contributors</li>
+                  <br>
+                  <li>Built a community of 5,500+ members, and earned a top-100 spot in Patreon's games projects.</li>
+                </ul>
+              </div>
+            </div>
+            <div><!--Slide 3-->
+              <div>
+                <img src="images/Town_of_Zoz_Gameplay.gif" class="img-fluid" alt="">
+              </div>
+              <div class="caption-text">
+                <h6><strong>Town of Zoz - </strong>Senior Combat Designer</h6>
+                <br>
+                <ul>
+                  <li>Designed an implemented characters, abilities, combat systems, and enemies</li>
+                  <br>
+                  <li>Mentored junior designers and animators on action game timings & mechanics</li>
+                  <br>
+                  <li>Led production on major design features including characters & bossfights</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="card col-lg-5 mx-auto">
           <div class="card-body">
             <h3 class="card-title">Games</h3>
             <!--Games Information-->
             <p class="lead">
-              Recently shipped titles<br>
+              Recently shipped titles:<br>
               - <b>Halls of Greed:</b> A PvPvE Extraction ARPG<br>
               - <b>Echoes of Empire:</b> A Sci-Fi 4x Strategy MMO<br>
               - <b>Town of Zoz:</b> A Stylized cozy+horror ARPG.
@@ -172,67 +213,45 @@
       </div>
     </div>
   </section>
-  <!--CONTACT FORM-->
-  <section>
-    <div class="container" id="contact">
-      <h2>Let's Connect</h2>
-      <!--Button to open popup contact form-->
-      <div class="text-center">
-      <button class="btn blue-btn-wide" onclick="openForm()">Contact Me</button>
+  <div class="sticky">
+    <div class="text-center">
+      <div class="col-md-6">
       </div>
       <!--The Form-->
-      <div class="form-popup" id="contactForm">
-      <form name="contactForm" onsubmit="return validateForm()">
-        <div class="row gy-4">
-        <div class="col-md-6">
-          <label for="fName"><h5>First Name</h5></label>
-          <input type="text" id="fName" name=firstname class="form-control" placeholder="First Name">
+      <div class="container">
+        <div class="popup" id="contactForm">
+          <form name="contactForm" onsubmit="return validateForm()">
+            <div class="row gy-4">
+              <div class="col-md-6">
+                <label for="fName"><h5>First Name</h5></label>
+                <input type="text" id="fName" name=firstname class="form-control" placeholder="First Name">
+              </div>
+              <div class="col-md-6">
+                <h5><label for="lName">Last Name</h5></label>
+                <input type="text" id="lName" name=lastname class="form-control" placeholder="Last Name">
+              </div>
+              <div class="col-md-6">
+                <h5><label for="email">Email</h5></label>
+                <input type="email" id="email" class="form-control" placeholder="Email">
+              </div>
+              <div class="col-md-6">
+                <h5><label for="Phone">Phone</label></h5>
+                <input type="phone" id="phone" class="form-control" placeholder="Phone (optional)">
+              </div>
+              <div>
+                <h5><label for="message">Message</label></h5>
+                <textarea class="form-control" rows="3" placeholder="Type Message Here..."></textarea>
+              </div>
+              <div>
+                <button type="submit" class="btn blue-btn" id="contact-submit">Submit</button>
+              </div>
+          </form>
         </div>
-        <div class="col-md-6">
-          <h5><label for="email">Email</h5></label>
-          <input type="email" id="email" class="form-control" placeholder="Email">
-        </div>
-        <div class="col-md-6">
-          <h5><label for="lName">Last Name</h5></label>
-          <input type="text" id="lName" name=lastname class="form-control" placeholder="Last Name">
-        </div>
-        <div class="col-md-6">
-          <h5><label for="Phone">Phone</label></h5>
-          <input type="phone" id="phone" class="form-control" placeholder="Phone (optional)">
-        </div>
-        <div>
-          <h5><label for="message">Message</label></h5>
-          <textarea class="form-control" rows="3" placeholder="Type Message Here..."></textarea>
-        </div>
-        <div>
-        <button type="submit" class="btn blue-btn" id="contact-submit">Submit</button> 
-        </div>
-      </form>
-    </div>  
-
-      <!--Old Form-
-        <div class="col">
-          <input type="text" id="fName" class="form-control" placeholder="First Name">
-        </div>
-        <div class="col">
-          <input type="text" id="lName" class="form-control" placeholder="Last Name">
-        </div>
-        <div class="col">
-          <input type="email" id="email" class="form-control" placeholder="Email">
-        </div>
-        <div class="col">
-          <input type="phone" id="phone" class="form-control" placeholder="Phone (optional)">
-        </div>
-        <div>
-          <textarea class="form-control" rows="3" placeholder="Type Message Here..."></textarea>
-        -->
-
-    
+      </div>
     </div>
-    </div>
-    </div>
-    </div>
-  </section>
+  </div>
+  <button class="btn blue-btn-wide btn-contact" onclick="toggleForm()">Contact Me</button>
+  </div>
   <!--FOOTER-->
   <section>
     <div class="container-fluid">
@@ -250,8 +269,6 @@
     </footer>
     </div>
   </section>
-  </footer>
-  </div>
 </body>
 
 </html>
